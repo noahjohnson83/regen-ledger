@@ -1,4 +1,4 @@
-package agent
+package group
 
 import (
 	"encoding/json"

@@ -64,7 +64,16 @@ type MsgCreateGroup struct {
 	Data   Group      `json:"data"`
 	Signer sdk.AccAddress `json:"signer"`
 }
-#+END_SRC go
+#+END_SRC
+
+#+BEGIN_SRC gherkin :tangle features/create.features
+Feature: Create group
+  Scenario: Create a group from a single key
+    Given a public key address
+    When a user creates a group with that address
+    And a decision threshold of 1
+    Then they should get a new group address back
+#+END_SRC
 *** TODO transaction fee
 
 * Identifiers
@@ -90,6 +99,7 @@ type MsgCreateGroup struct {
     address text NOT NULL,
     weight NUMERIC NOT NULL
   )
-#+END_SRC go
+#+END_SRC
+
 * Rationale
   Groups are designed with a simple weight/threshold voting mechanism. Other voting mechanisms could be added to the ~Group~ type in the future, but for now this simple mechanism is theorized to be sufficient for most of our immediate use cases. To begin with ~DecisionThreshold~ allows for any sort of majority of super-majority voting system where all members have equal weight. It also allows for minority voting systems where say we are managing our own keys and have several devices but only need say two at a time to approve a transaction. The addition of the ~Weight~ parameter for each member allows for managing voting scenarios where weight is distributed unequally - say in ownership shares of a company. So if persons A, B, and C each had 1000 shares and person D had 2000 shares, we could set their ~Weight~'s to their share count and ~DecisionThreshold~ to 2501 for simply majority approval. Many other governance mechanisms that are more complex could actually be handled by nesting groups with different responsibilities. For instance say we had a reporter/approver approval mechanism for an ESP report. We could have a group of reporters in a group with equal weight and ~DecisionThreshold~ 1, and a similar group for approvers, and then join them into a reporter/approver group where the reporter group and approver group are each members with ~Weight~ 1 and ~DecisionThreshold~ 2. This arrangements specifies that we need one reporter and one approver to sign off on a report. While there are scenarios that definitely can't be handled with this type of governance definition, there are a surprisingly large number that can and so our hypothesis is that this is sufficient to start until more scenarios are encountered.
