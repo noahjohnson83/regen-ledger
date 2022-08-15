@@ -7,10 +7,10 @@
     },
     "apis": [
         {
-            "url": "./client/docs/regen/data/v1/query.swagger.json"
+            "url": "./app/client/docs/regen/data/v1/query.swagger.json"
         },
         {
-            "url": "./client/docs/regen/ecocredit/v1/query.swagger.json",
+            "url": "./app/client/docs/regen/ecocredit/v1/query.swagger.json",
             "operationIds": {
                 "rename": {
                   "Balance": "Ecocredit/Balance",
@@ -19,13 +19,13 @@
               }
         },
         {
-            "url": "./client/docs/regen/ecocredit/basket/v1/query.swagger.json"
+            "url": "./app/client/docs/regen/ecocredit/basket/v1/query.swagger.json"
         },
         {
-            "url": "./client/docs/regen/ecocredit/marketplace/v1/query.swagger.json"
+            "url": "./app/client/docs/regen/ecocredit/marketplace/v1/query.swagger.json"
         },
         {
-            "url": "./client/docs/regen/group/v1alpha1/query.swagger.json",
+            "url": "./app/client/docs/regen/group/v1alpha1/query.swagger.json",
             "operationIds": {
                 "rename": {
                   "Proposal": "Group/Proposal"
@@ -33,7 +33,7 @@
               }
         },
         {
-            "url": "./client/docs/swagger-sdk.yaml",
+            "url": "./app/client/docs/swagger-sdk.yaml",
             "dereference": {
                 "circular": "ignore"
             },
@@ -49,7 +49,7 @@
               }
         },
         {
-            "url": "./client/docs/swagger-ibc.yaml",
+            "url": "./app/client/docs/swagger-ibc.yaml",
             "dereference": {
                 "circular": "ignore"
             }

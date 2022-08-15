@@ -1,4 +1,4 @@
-package regen
+package cli
 
 import (
 	"context"
